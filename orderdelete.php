@@ -1,0 +1,28 @@
+<?php
+$server = "localhost";
+$username = "root";
+$password = "";
+$database = "crudoperation";
+$con=mysqli_connect($server, $username, $password, $database);
+if($con){
+    echo"connected";
+}else{
+    die("sorry".mysqli_connect_error());
+}
+if (isset($_GET["id"])) {
+$id= $_GET["id"];
+$sql = " DELETE FROM `user_orders`  WHERE id='$id'";
+
+
+
+
+$result=mysqli_query($con, $sql);
+if($result){
+    echo "updated";
+    header("location:carts.php");
+    exit();
+}else{
+    echo "sorry not updated";
+}
+}
+?>
